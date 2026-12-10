@@ -170,3 +170,42 @@ blockquote cite{display:block;margin-top:12px;font-style:normal;font-family:var(
 .loupe .lens{position:absolute;width:160px;height:160px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .15s;background-repeat:no-repeat;background-color:#fff;
   border:2px solid var(--ink);box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
 @media (max-width:760px){ .clip{grid-template-columns:1fr} }
+
+/* history: small clipping beside its quote (1903) */
+.clip.small{grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center}
+.clip.small figure{width:243px}
+.clip .quote h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin:0 0 14px}
+.clip .quote p{font-size:20px;line-height:1.55;margin:0}
+.reveal.right{transform:translateX(18px)}
+.reveal.right.in{transform:none}
+@media (max-width:760px){ .clip.small{grid-template-columns:1fr} .clip.small figure{margin:0 auto} }
+
+/* history: sources */
+.sources{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--ink)}
+.sources li{border-bottom:1px solid var(--line)}
+.sources a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;text-decoration:none}
+.sources a span{font-size:19px}
+.sources a small{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sources a:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){ .sources a{flex-direction:column;gap:4px} .sources a small{white-space:normal} }
+
+/* testimonials: photo + questions, alternating sides */
+.tm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:52px;align-items:start;padding:56px 0;border-top:1px solid var(--line)}
+.tm:first-child{border-top:1px solid var(--ink)}
+.tm:nth-child(even) figure{order:2}
+.tm figure{position:sticky;top:24px}
+.qa + .qa{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.qa .n{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.qa .q{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.3vw,30px);line-height:1.2;margin:0 0 16px}
+.qa p{font-size:18.5px;line-height:1.6}
+.qa .by{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:6px 0 0}
+@media (max-width:860px){ .tm{grid-template-columns:1fr;gap:26px;padding:40px 0} .tm:nth-child(even) figure{order:0} .tm figure{position:static} }
+
+/* get involved: about us */
+.bios{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--ink);padding-top:24px}
+.bio-name{font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1;margin:0 0 14px}
+.bio-name a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.bio-name a:hover{color:var(--cyan)}
+.bios p{font-size:17px;line-height:1.6;margin:0}
+@media (max-width:900px){ .bios{grid-template-columns:1fr;gap:34px} }
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
